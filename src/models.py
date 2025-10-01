@@ -1,3 +1,4 @@
+from typing import List
 from typing import Optional
 
 
@@ -5,18 +6,18 @@ class Product:
     """Класс для представления товара в магазине"""
     name: str
     description: str
-    price: float
+    __price: float
     quantity: int
 
     def __init__(self, name: str, description: str = "", price: float = 0.0, quantity: int = 0):
         """Инициализация нового товара"""
         self.name = name
         self.description = description
-        self.price = price
+        self.__price = price
         self.quantity = quantity
 
     @classmethod
-    def new_product(cls, product_data: dict, products_list: list=None) -> "Product":
+    def new_product(cls, product_data: dict, products_list: Optional[List['Product']] = None) -> "Product":
         """Создает новый объект Product из словаря с данными товара"""
         name = product_data.get("name", "Товар без наименования")
         description = product_data.get("description", "")
@@ -29,6 +30,26 @@ class Product:
                 return product
 
         return cls(name, description, price, quantity)
+
+    @property
+    def price(self) -> float:
+        """Возвращает цену товара"""
+        return self.__price
+
+    @price.setter
+    def price(self, new_price: float) -> None:
+        if new_price <= 0:
+            print("Цена не должна быть нулевая или отрицательная")
+        elif new_price < self.__price:
+            confirm_price = input(
+                f" Введите 'y' для подтверждения изменения цены на {new_price} руб., для отмены введите 'n': ")
+            if confirm_price.lower() == "y":
+                self.__price = new_price
+                print(f"Новая цена {new_price} установлена.")
+            else:
+                print(f"Цена не изменена на {new_price} руб.")
+        else:
+            self.__price = new_price
 
 
 class Category:
@@ -61,4 +82,3 @@ class Category:
         for product in self.__products:
             products_str += f"{product.name}, {product.price} руб. Остаток: {product.quantity} шт.\n"
         return products_str
-
