@@ -1,6 +1,7 @@
 from unittest.mock import patch
 
-from src.models import Category, Product
+from src.models import Category
+from src.models import Product
 
 
 def test_product(first_product):
