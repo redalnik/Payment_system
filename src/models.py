@@ -28,7 +28,8 @@ class Product:
 
     def __add__(self, other: "Product") -> float:
         """Сложение товаров: возвращает сумму произведений цены на количество"""
-        if not isinstance(other, Product):
+        # if not isinstance(other, Product):
+        if type(other) is not Product:
             raise TypeError("Можно складывать только объекты класса Product")
         return (self.__price * self.quantity) + (other.price * other.quantity)
 
