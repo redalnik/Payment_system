@@ -1,8 +1,11 @@
 from typing import List
 from typing import Optional
 
+from src.base_product import BaseProduct
+from src.print_mixin import PrintMixin
 
-class Product:
+
+class Product(BaseProduct, PrintMixin):
     """Класс для представления товара в магазине"""
     name: str
     description: str
@@ -15,6 +18,7 @@ class Product:
         self.description = description
         self.__price = price
         self.quantity = quantity
+        super().__init__()
 
     def __str__(self) -> str:
         """Возвращает строковое представление товара"""
@@ -26,7 +30,7 @@ class Product:
     #         return self.quantity + other.quantity
     #     raise TypeError("Можно складывать только товары одинаковых классов")
 
-    def __add__(self, other: "Product") -> float:
+    def __add__(self, other: "BaseProduct") -> float:
         """Сложение товаров: возвращает сумму произведений цены на количество"""
         # if not isinstance(other, Product):
         if type(other) is not Product:
