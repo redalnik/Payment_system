@@ -89,3 +89,8 @@ def test_quantity_adds_up(first_product):
     }
     result = Product.new_product(product_data, [first_product])
     assert result.quantity == 8  # 5 + 3
+
+
+def test__add__(first_product, second_product):
+    result = first_product + second_product
+    assert result == (first_product.price * first_product.quantity) + (second_product.price * second_product.quantity)
