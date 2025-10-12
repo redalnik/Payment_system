@@ -26,9 +26,11 @@ def test_smartphone_creation_with_different_values(smartphone_2):
     assert smartphone_2.memory == 512
     assert smartphone_2.color == "Белый"
 
+
 def test_smartphone_add(smartphone_1, smartphone_2):
     assert isinstance(smartphone_1 + smartphone_2, int)
     assert smartphone_1 + smartphone_2 == 8
+
 
 def test_smartphone_add_error(smartphone_1, lawn_grass_1):
     with pytest.raises(TypeError):

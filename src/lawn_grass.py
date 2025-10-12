@@ -15,7 +15,7 @@ class LawnGrass(Product):
         self.germination_period = germination_period
         self.color = color
 
-    def __add__(self, other: "LawnGrass") -> int:
+    def __add__(self, other: "Product") -> int:
         """Сложение товаров: возвращает количество товара"""
         if type(other) is LawnGrass:
             return self.quantity + other.quantity

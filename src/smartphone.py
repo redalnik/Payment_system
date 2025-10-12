@@ -17,7 +17,7 @@ class Smartphone(Product):
         self.memory = memory
         self.color = color
 
-    def __add__(self, other: "Smartphone") -> int:
+    def __add__(self, other: "Product") -> int:
         """Сложение товаров: возвращает количество товара"""
         if type(other) is Smartphone:
             return self.quantity + other.quantity

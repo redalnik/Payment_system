@@ -46,6 +46,7 @@ def reset_counters():
     Category.category_count = 0
     Category.product_count = 0
 
+
 @pytest.fixture
 def smartphone_1():
     return Smartphone("Samsung Galaxy S23 Ultra",
@@ -56,6 +57,8 @@ def smartphone_1():
                       "S23 Ultra",
                       256,
                       "Серый")
+
+
 @pytest.fixture
 def smartphone_2():
     return Smartphone("Apple iPhone 14 Pro Max",
@@ -67,21 +70,24 @@ def smartphone_2():
                       512,
                       "Белый")
 
+
 @pytest.fixture
 def lawn_grass_1():
     return LawnGrass("Газонная трава",
-                      "Элитная трава для газона",
-                      500.0,
-                      20,
-                      "Россия",
-                      "7 дней",
-                      "Зеленый")
+                     "Элитная трава для газона",
+                     500.0,
+                     20,
+                     "Россия",
+                     "7 дней",
+                     "Зеленый")
+
+
 @pytest.fixture
 def lawn_grass_2():
     return LawnGrass("Газонная трава",
-                      "Элитная трава для газона",
-                      600.0,
-                      15,
-                      "Китай",
-                      "10 дней",
-                      "Синий")
+                     "Элитная трава для газона",
+                     600.0,
+                     15,
+                     "Китай",
+                     "10 дней",
+                     "Синий")
