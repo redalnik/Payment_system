@@ -20,11 +20,17 @@ class Product:
         """Возвращает строковое представление товара"""
         return f"{self.name}, {self.price} руб. Остаток: {self.quantity} шт."
 
-    def __add__(self, other: "Product") -> int:
-        """Сложение товаров: возвращает количество товара"""
-        if type(self) is type(other):
-            return self.quantity + other.quantity
-        raise TypeError("Можно складывать только товары одинаковых классов")
+    # def __add__(self, other: "Product") -> int:
+    #     """Сложение товаров: возвращает количество товара"""
+    #     if type(other) is Product:
+    #         return self.quantity + other.quantity
+    #     raise TypeError("Можно складывать только товары одинаковых классов")
+
+    def __add__(self, other: "Product") -> float:
+        """Сложение товаров: возвращает сумму произведений цены на количество"""
+        if not isinstance(other, Product):
+            raise TypeError("Можно складывать только объекты класса Product")
+        return (self.__price * self.quantity) + (other.price * other.quantity)
 
     @classmethod
     def new_product(cls, product_data: dict, products_list: Optional[List['Product']] = None) -> "Product":

@@ -16,3 +16,9 @@ class Smartphone(Product):
         self.model = model
         self.memory = memory
         self.color = color
+
+    def __add__(self, other: "Smartphone") -> int:
+        """Сложение товаров: возвращает количество товара"""
+        if type(other) is Smartphone:
+            return self.quantity + other.quantity
+        raise TypeError("Можно складывать только товары одинаковых классов")

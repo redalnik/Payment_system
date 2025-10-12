@@ -14,3 +14,9 @@ class LawnGrass(Product):
         self.country = country
         self.germination_period = germination_period
         self.color = color
+
+    def __add__(self, other: "LawnGrass") -> int:
+        """Сложение товаров: возвращает количество товара"""
+        if type(other) is LawnGrass:
+            return self.quantity + other.quantity
+        raise TypeError("Можно складывать только товары одинаковых классов")
