@@ -20,9 +20,16 @@ class Product:
         """Возвращает строковое представление товара"""
         return f"{self.name}, {self.price} руб. Остаток: {self.quantity} шт."
 
+    # def __add__(self, other: "Product") -> int:
+    #     """Сложение товаров: возвращает количество товара"""
+    #     if type(other) is Product:
+    #         return self.quantity + other.quantity
+    #     raise TypeError("Можно складывать только товары одинаковых классов")
+
     def __add__(self, other: "Product") -> float:
         """Сложение товаров: возвращает сумму произведений цены на количество"""
-        if not isinstance(other, Product):
+        # if not isinstance(other, Product):
+        if type(other) is not Product:
             raise TypeError("Можно складывать только объекты класса Product")
         return (self.__price * self.quantity) + (other.price * other.quantity)
 
@@ -48,6 +55,7 @@ class Product:
 
     @price.setter
     def price(self, new_price: float) -> None:
+        """Устанавливает новую цену товара"""
         if new_price <= 0:
             print("Цена не должна быть нулевая или отрицательная")
         elif new_price < self.__price:
@@ -87,8 +95,11 @@ class Category:
     def add_product(self, product: Product) -> None:
         """Добавление товара в категорию"""
         if product not in self.__products:
-            self.__products.append(product)
-            Category.product_count += 1
+            if isinstance(product, Product):
+                self.__products.append(product)
+                Category.product_count += 1
+            else:
+                raise TypeError("Можно добавлять только объекты класса Product")
 
     @property
     def products(self) -> str:
