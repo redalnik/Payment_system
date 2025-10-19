@@ -1,5 +1,7 @@
 from unittest.mock import patch
 
+import pytest
+
 from src.models import Category
 from src.models import Product
 
@@ -94,3 +96,13 @@ def test_quantity_adds_up(first_product):
 def test__add__(first_product, second_product):
     result = first_product + second_product
     assert result == (first_product.price * first_product.quantity) + (second_product.price * second_product.quantity)
+
+
+def test_init_with_quantity_zero():
+    with pytest.raises(ValueError, match="Товар с нулевым количеством не может быть добавлен"):
+        Product("Samsung Galaxy S23 Ultra", "phone", quantity=0)
+
+
+def test_middle_price_zero_quantity():
+    category_empty = Category("Пустая категория", "Категория без продуктов", [])
+    assert category_empty.middle_price() == 0.0

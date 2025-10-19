@@ -14,6 +14,8 @@ class Product(BaseProduct, PrintMixin):
 
     def __init__(self, name: str, description: str = "", price: float = 0.0, quantity: int = 0):
         """Инициализация нового товара"""
+        if quantity <= 0:
+            raise ValueError("Товар с нулевым количеством не может быть добавлен")
         self.name = name
         self.description = description
         self.__price = price
@@ -112,3 +114,11 @@ class Category:
         for product in self.__products:
             products_str += f"{str(product)}\n"
         return products_str
+
+    def middle_price(self) -> float:
+        """Возвращает средний ценник всех товаров в категории"""
+        try:
+            total_price = sum(product.price for product in self.__products)
+            return round(total_price / len(self.__products), 1)
+        except ZeroDivisionError:
+            return 0.0
