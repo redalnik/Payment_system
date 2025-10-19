@@ -118,8 +118,7 @@ class Category:
     def middle_price(self) -> float:
         """Возвращает средний ценник всех товаров в категории"""
         try:
-            total_price = sum(product.price * product.quantity for product in self.__products)
-            total_quantity = sum(product.quantity for product in self.__products)
-            return round(total_price / total_quantity, 1)
+            total_price = sum(product.price for product in self.__products)
+            return round(total_price / len(self.__products), 1)
         except ZeroDivisionError:
             return 0.0
